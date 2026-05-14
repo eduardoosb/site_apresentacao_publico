@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Octopus | Inteligência aplicada à gestão</title>
+  <link rel="icon" type="image/png" href="./favicon.png?v=3">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=3">
+  <link rel="apple-touch-icon" href="./favicon.png?v=3">
+
+  <meta name="description" content="Octopus desenvolve produtos de inteligência aplicada à gestão pública e empresarial: Farol Gestão Municipal e Farol Negócio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#0D2233;
+      --navy2:#13364A;
+      --navy3:#183F55;
+      --teal:#17B39B;
+      --teal2:#0F9F91;
+      --green:#2E9E6F;
+      --sand:#F3F4EF;
+      --paper:#FFFFFF;
+      --ink:#0B1724;
+      --muted:#66758A;
+      --line:rgba(13,34,51,.12);
+      --coral:#E66A4E;
+      --gold:#E2B84D;
+      --shadow:0 24px 70px rgba(13,34,51,.14);
+      --container:1400px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--sand);color:var(--ink);line-height:1.55}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(var(--container),calc(100% - 56px));margin:0 auto}
+    .narrow{width:min(1180px,calc(100% - 56px));margin:0 auto}
+    .pill{display:inline-flex;align-items:center;gap:10px;padding:9px 13px;border-radius:999px;background:rgba(23,179,155,.10);color:var(--teal2);font-size:.76rem;font-weight:900;letter-spacing:.10em;text-transform:uppercase}
+    .pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+
+    header{position:sticky;top:0;z-index:50;background:rgba(243,244,239,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(13,34,51,.08)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative}
+    .brand{display:flex;align-items:center;gap:13px;color:var(--navy)}
+    .logo-mark{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(13,34,51,.10);border:1px solid rgba(13,34,51,.08);overflow:hidden;flex:0 0 auto}
+    .logo-mark img{width:48px;height:48px;object-fit:contain;display:block;border-radius:14px;background:#fff}
+    .brand strong{display:block;font-size:1.26rem;letter-spacing:-.06em;font-weight:900;line-height:1;color:var(--navy)}
+    .brand span.subbrand{display:block;font-size:.74rem;color:#5D7085;font-weight:700;margin-top:4px}
+    .links{display:flex;gap:26px;align-items:center;color:#344557;font-weight:720;font-size:.92rem}
+    .links a:hover{color:var(--teal2)}
+    .btns{display:flex;gap:10px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 18px;border-radius:999px;font-weight:830;font-size:.92rem;border:0;cursor:pointer;white-space:nowrap;transition:.2s ease}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{color:#fff;background:linear-gradient(135deg,var(--teal),var(--green));box-shadow:0 14px 32px rgba(23,179,155,.25)}
+    .btn-ghost{color:var(--navy);background:#fff;border:1px solid rgba(13,34,51,.10)}
+    .menu{display:none;width:44px;height:44px;border-radius:14px;background:var(--navy);color:#fff;border:0;font-size:1.25rem}
+
+    .hero{padding:74px 0 78px;position:relative;overflow:hidden}
+    .hero:before{content:"";position:absolute;right:-220px;top:-220px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(23,179,155,.23),transparent 68%)}
+    .hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:52px;align-items:center}
+    h1,h2,h3{margin:0;color:var(--navy);letter-spacing:-.06em}
+    h1{font-size:clamp(3rem,6.2vw,6.1rem);line-height:.92;margin-top:20px;max-width:720px}
+    h2{font-size:clamp(2.2rem,4.2vw,4rem);line-height:1}
+    h3{font-size:1.35rem;line-height:1.12}
+    .lead{font-size:clamp(1.04rem,1.42vw,1.22rem);color:#43546A;margin:22px 0 0;max-width:650px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;max-width:720px}
+    .metric{padding:15px 16px;border-radius:18px;background:rgba(255,255,255,.78);border:1px solid rgba(13,34,51,.09)}
+    .metric strong{display:block;color:var(--navy);font-size:1.05rem}
+    .metric span{font-size:.84rem;color:var(--muted);font-weight:650}
+
+    .screenshot-wrap{position:relative;max-width:740px;margin-left:auto;width:100%}
+    .shot-tabs{display:inline-flex;gap:8px;background:#fff;border:1px solid rgba(13,34,51,.10);border-radius:999px;padding:6px;margin:0 0 14px auto;box-shadow:0 10px 28px rgba(13,34,51,.08)}
+    .shot-tab{border:0;background:transparent;color:#5B6E83;font-weight:850;font-size:.87rem;padding:10px 16px;border-radius:999px;cursor:pointer}
+    .shot-tab.active{background:var(--navy);color:#fff}
+    .screenshot-shell{background:linear-gradient(135deg,#fff,rgba(255,255,255,.72));border:1px solid rgba(13,34,51,.10);border-radius:30px;padding:12px;box-shadow:var(--shadow);height:400px;overflow:hidden;position:relative}
+    .shot-panel{display:none;position:relative;width:100%;height:100%;overflow:hidden}
+    .shot-panel.active{display:block}
+
+    .mock-app{width:940px;height:520px;border-radius:22px;background:linear-gradient(135deg,#F7F8F4,#EAF3EF);overflow:hidden;display:grid;grid-template-columns:174px 1fr 212px;border:1px solid rgba(13,34,51,.09);transform:scale(var(--mock-scale,.73));transform-origin:top left}
+    .mock-side{background:var(--navy);padding:16px;color:#DCEAF2}
+    .mock-logo{background:#fff;border-radius:16px;padding:11px;color:var(--navy);font-weight:900;margin-bottom:16px;display:flex;gap:10px;align-items:center;font-size:.94rem}
+    .mock-logo .mini-lighthouse{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--navy))}
+    .mock-nav{display:grid;gap:9px}
+    .mock-nav span{display:block;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.08);font-size:.76rem;font-weight:720}
+    .mock-nav span:first-child{background:rgba(23,179,155,.20);border:1px solid rgba(23,179,155,.28)}
+    .mock-main{padding:18px 18px 16px}
+    .mock-head{background:#fff;border-radius:22px;padding:16px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .mock-head strong{font-size:1.35rem;color:var(--navy)}
+    .mock-head small{color:#17B39B;font-weight:900;letter-spacing:.08em}
+    .mock-chip{padding:8px 12px;border-radius:999px;background:rgba(226,184,77,.22);color:#7A5800;font-weight:850;font-size:.76rem;white-space:nowrap}
+    .score-panel{background:#fff;border-radius:22px;padding:18px;margin-bottom:14px}
+    .score-panel .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+    .score-panel .num{font-size:3.2rem;font-weight:900;letter-spacing:-.08em;color:var(--navy);line-height:.92}
+    .score-panel p{margin:0;color:#66758A;text-align:right;max-width:250px;font-size:.82rem}
+    .health-bar{height:12px;border-radius:999px;margin-top:18px;background:linear-gradient(90deg,var(--coral),var(--gold),var(--teal),var(--green));position:relative}
+    .health-bar:after{content:"";position:absolute;left:78%;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:var(--navy);border:4px solid #fff}
+    .mini-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .mock-stat{background:#fff;border-radius:16px;padding:12px;min-height:82px}
+    .mock-stat small{display:block;color:#728096;font-weight:800;font-size:.74rem}
+    .mock-stat strong{display:block;margin-top:8px;font-size:1rem;color:var(--navy)}
+    .mock-chart{margin-top:14px;background:#fff;border-radius:20px;padding:14px;height:132px;position:relative;overflow:hidden}
+    .mock-chart:before{content:"";position:absolute;inset:24px 16px 22px 16px;background:repeating-linear-gradient(to bottom,transparent 0 20px,rgba(13,34,51,.08) 21px);border-radius:12px}
+    .mock-chart svg{position:absolute;left:22px;right:22px;bottom:24px;width:calc(100% - 44px);height:64px}
+    .mock-chat{padding:18px;background:rgba(255,255,255,.72);border-left:1px solid rgba(13,34,51,.08)}
+    .mock-chat h4{margin:0 0 14px;color:var(--navy);font-size:1rem;line-height:1.15}
+    .bubble{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;color:#43546A;font-size:.78rem}
+    .floating-note{position:absolute;right:14px;bottom:14px;background:var(--navy);color:white;border-radius:18px;padding:11px 13px;box-shadow:0 18px 44px rgba(13,34,51,.20);max-width:220px;font-size:.88rem}
+    .floating-note strong{display:block;margin-bottom:3px}
+
+    .municipio-shell{width:940px;height:520px;border-radius:22px;background:#F3F4EF;overflow:hidden;display:grid;grid-template-columns:166px 1fr 186px;border:1px solid rgba(13,34,51,.10);color:#0D2233;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);transform:scale(var(--mock-scale,.73));transform-origin:top left}
+    .muni-side{background:#0D2233;padding:14px;color:#DCEAF2}
+    .muni-brandbox{background:#fff;border-radius:16px;padding:10px;display:flex;gap:9px;align-items:center;color:#0D2233;font-weight:900;line-height:1.05;margin-bottom:12px}
+    .muni-brandbox .miniicon{width:30px;height:30px;border-radius:9px;background:#F3F4EF;display:grid;place-items:center;color:#0D2233;border:1px solid rgba(13,34,51,.10)}
+    .muni-menu{display:grid;gap:8px;margin-top:12px}
+    .muni-menu span{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.08);font-size:.70rem;font-weight:760;color:#CFE0EA}
+    .muni-menu span:first-child{background:#243C4C;border:1px solid rgba(226,184,77,.55);color:#fff}
+    .muni-menu i{width:18px;height:18px;border-radius:7px;background:rgba(255,255,255,.12);display:inline-block;flex:0 0 auto}
+    .muni-plan{margin-top:12px;background:linear-gradient(135deg,#0C6B6F,#164454);border-radius:16px;padding:12px;color:#fff;font-size:.72rem}
+    .muni-plan b{display:block;font-size:.92rem;margin-top:3px}
+    .muni-core{padding:12px 14px 12px;background:#EEF3EF;overflow:hidden}
+    .muni-head{background:#fff;border-radius:18px;padding:11px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 10px 24px rgba(13,34,51,.055);min-height:82px}
+    .muni-head small{display:block;color:#0F9F91;font-size:.60rem;font-weight:900;letter-spacing:.12em}
+    .muni-head strong{display:block;color:#0D2233;font-size:1.28rem;line-height:1.02;letter-spacing:-.055em;margin-top:2px}
+    .muni-head em{font-style:normal;color:#66758A;font-weight:650;font-size:.72rem}
+    .muni-head-actions{display:flex;gap:7px;align-items:center}
+    .muni-head-actions span{padding:6px 8px;border-radius:999px;background:#EEF2F3;border:1px solid rgba(13,34,51,.08);font-size:.60rem;font-weight:850;white-space:nowrap}
+    .muni-head-actions span:last-child{background:#17B39B;color:#fff;border-color:#17B39B}
+
+    .muni-score{background:#fff;border-radius:20px;padding:17px 16px;margin-bottom:12px;box-shadow:0 10px 24px rgba(13,34,51,.05)}
+    .muni-score-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .muni-score-label{color:#0F9F91;font-weight:900;font-size:.68rem;letter-spacing:.12em}
+    .muni-score-num{font-size:3.05rem;font-weight:900;letter-spacing:-.08em;color:#0D2233;line-height:.92;margin-top:4px}
+    .muni-score-num span{font-size:.95rem;letter-spacing:0}
+    .muni-score-text{text-align:right;color:#43546A;font-size:.76rem;max-width:255px;font-weight:650}
+    .muni-bar{height:10px;border-radius:999px;background:linear-gradient(90deg,#E66A4E,#E2B84D,#17B39B,#2E9E6F);margin:16px 0 7px;position:relative}
+    .muni-bar:after{content:"";position:absolute;left:76%;top:50%;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;background:#0D2233;border:4px solid #fff}
+    .muni-scale{display:flex;justify-content:space-between;color:#66758A;font-size:.62rem;font-weight:850}
+    .muni-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+    .muni-kpi{background:#fff;border-radius:16px;padding:13px 12px;min-height:84px;box-shadow:0 8px 22px rgba(13,34,51,.04)}
+    .muni-kpi small{display:block;color:#66758A;font-size:.68rem;font-weight:850}
+    .muni-kpi strong{display:block;color:#0D2233;font-size:1.06rem;margin-top:5px;letter-spacing:-.04em}
+    .muni-kpi span{display:block;color:#0F9F91;font-size:.62rem;font-weight:850;margin-top:4px}
+    .muni-news{background:#fff;border-radius:18px;padding:13px 14px;min-height:90px}
+    .muni-news small{display:block;color:#0F9F91;font-size:.66rem;font-weight:900;letter-spacing:.12em}
+    .muni-news strong{display:block;color:#0D2233;font-size:1.02rem;margin-top:3px}
+    .muni-news-tabs{display:flex;gap:12px;margin-top:8px;color:#66758A;font-size:.66rem;font-weight:850}
+    .muni-assistant{background:#fff;padding:16px 14px;border-left:1px solid rgba(13,34,51,.08)}
+    .muni-assistant-title{display:flex;gap:9px;align-items:center;margin-bottom:12px}
+    .muni-assistant-title b{display:block;color:#0D2233;font-size:1.12rem;line-height:1}
+    .muni-assistant-title span{display:block;color:#66758A;font-size:.74rem;font-weight:700;margin-top:3px}
+    .muni-assistant-title i{width:32px;height:32px;border-radius:12px;display:grid;place-items:center;background:#17B39B;color:#0D2233;font-style:normal;font-weight:900}
+    .muni-bubble{background:#F1F3F1;border:1px solid rgba(13,34,51,.07);border-radius:15px;padding:12px;margin-bottom:10px;color:#0D2233;font-size:.74rem;font-weight:760}
+    .muni-actions-bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:98px}
+    .muni-actions-bottom span{padding:7px 10px;border-radius:999px;background:#EEF2F3;color:#0D2233;font-size:.65rem;font-weight:850}
+
+    section{padding:88px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:34px}
+    .section-head p{margin:0;max-width:570px;color:#56677C}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:rgba(255,255,255,.78);border:1px solid rgba(13,34,51,.09);border-radius:30px;padding:30px;box-shadow:0 14px 42px rgba(13,34,51,.06)}
+    .card p{color:#53657A;margin:12px 0 0}
+    .card-icon{width:48px;height:48px;border-radius:16px;background:rgba(23,179,155,.12);color:var(--teal2);display:grid;place-items:center;margin-bottom:20px;font-weight:900}
+    .dark{background:var(--navy);color:white}
+    .dark h2,.dark h3{color:white}
+    .dark .section-head p,.dark .card p{color:#AFC3D1}
+    .dark .card{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.11)}
+    .dark .pill{background:rgba(23,179,155,.16)}
+
+    .branch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+    .branch{min-height:440px;display:flex;flex-direction:column;justify-content:space-between}
+    .branch h3{font-size:clamp(2rem,3vw,3rem)}
+    .branch-label{display:inline-flex;width:fit-content;border-radius:999px;background:rgba(23,179,155,.13);color:var(--teal);padding:8px 11px;font-size:.72rem;font-weight:900;letter-spacing:.10em;text-transform:uppercase;margin-bottom:16px}
+    .features{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:11px;color:#C9D8E2}
+    .features li{display:flex;gap:10px}
+    .features li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:8px;flex:0 0 auto}
+    .mini-window{margin-top:28px;background:#07131E;border:1px solid rgba(255,255,255,.12);border-radius:22px;overflow:hidden}
+    .win-top{height:38px;background:rgba(255,255,255,.06);display:flex;align-items:center;gap:7px;padding:0 14px}
+    .dot{width:9px;height:9px;border-radius:50%;background:var(--coral)}
+    .dot:nth-child(2){background:var(--gold)}.dot:nth-child(3){background:var(--teal)}
+    .win-body{padding:16px;display:grid;gap:10px}
+    .win-row{display:flex;justify-content:space-between;align-items:center;height:48px;border-radius:14px;background:rgba(255,255,255,.07);padding:0 14px;color:#DCEAF2;font-weight:760;font-size:.88rem}
+    .win-row span{color:var(--teal);text-align:right}
+
+    .origin-wrap{display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:start}
+    .tabs{position:sticky;top:100px;background:#fff;border:1px solid rgba(13,34,51,.09);border-radius:28px;padding:14px;box-shadow:0 14px 42px rgba(13,34,51,.06)}
+    .tab-btn{width:100%;border:0;text-align:left;background:transparent;padding:16px;border-radius:18px;cursor:pointer;color:#526276;font-weight:850;font-size:.96rem}
+    .tab-btn.active{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff}
+    .story-panel{display:none;background:#fff;border:1px solid rgba(13,34,51,.09);border-radius:34px;padding:38px;box-shadow:var(--shadow)}
+    .story-panel.active{display:block}
+    .story-panel h3{font-size:clamp(2rem,3vw,3.2rem);margin-bottom:18px}
+    .story-panel p{color:#526276;font-size:1.03rem}
+    .story-points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+    .story-point{padding:18px;border-radius:20px;background:var(--sand);border:1px solid rgba(13,34,51,.07)}
+    .story-point strong{display:block;color:var(--navy);margin-bottom:6px}
+
+    .values-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+    .value-card{background:#fff;border:1px solid rgba(13,34,51,.09);border-radius:26px;padding:26px}
+    .value-card strong{display:block;color:var(--navy);font-size:1.12rem;margin-bottom:8px}
+    .value-card span{color:#53657A}
+
+    .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .member{background:#fff;border-radius:30px;overflow:hidden;border:1px solid rgba(13,34,51,.09);box-shadow:0 14px 42px rgba(13,34,51,.06)}
+    .photo{height:255px;background:linear-gradient(135deg,var(--navy),var(--teal));display:grid;place-items:center;color:white;font-size:3.2rem;font-weight:900;letter-spacing:-.08em;position:relative;overflow:hidden}
+    .photo:after{content:"";position:absolute;right:-70px;bottom:-80px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .member-body{padding:23px}
+    .member-body h3{font-size:1.18rem}
+    .role{display:block;color:var(--teal2);font-weight:900;font-size:.78rem;letter-spacing:.02em;margin:8px 0 12px;text-transform:uppercase}
+    .member-body p{margin:0;color:#53657A;font-size:.91rem}
+
+    .contact{padding:90px 0}
+    .contact-card{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:40px;color:#fff;padding:58px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;overflow:hidden;position:relative}
+    .contact-card:after{content:"";position:absolute;right:-130px;bottom:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(23,179,155,.34),transparent 66%)}
+    .contact-card h2{color:#fff}
+    .contact-card p{color:#BED0DC;max-width:700px}
+    .contact-box{position:relative;z-index:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:22px}
+    .contact-row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.11);color:#CFE0EA}
+    .contact-row:last-child{border:0}
+    .contact-row strong{color:#fff;text-align:right}
+
+    footer{padding:28px 0 44px;color:#68788B;font-size:.92rem}
+    .footer-inner{border-top:1px solid rgba(13,34,51,.10);padding-top:22px;display:flex;justify-content:space-between;gap:20px}
+
+
+    .testimonial-tabs{display:inline-flex;gap:8px;background:#fff;border:1px solid rgba(13,34,51,.10);border-radius:999px;padding:6px;margin-bottom:22px;box-shadow:0 10px 28px rgba(13,34,51,.08)}
+    .testimonial-tab{border:0;background:transparent;color:#5B6E83;font-weight:850;font-size:.90rem;padding:11px 18px;border-radius:999px;cursor:pointer}
+    .testimonial-tab.active{background:var(--navy);color:#fff}
+    .testimonial-panel{display:none}
+    .testimonial-panel.active{display:block}
+    .testimonial-card{opacity:1}
+    .testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,360px));gap:20px;align-items:start}
+    .testimonial-grid.single{grid-template-columns:minmax(0,360px)}
+    .testimonial-card{background:#fff;border:1px solid rgba(13,34,51,.09);border-radius:30px;overflow:hidden;box-shadow:0 14px 42px rgba(13,34,51,.06);display:flex;flex-direction:column;min-height:0}
+    .testimonial-photo{aspect-ratio:1/1;width:100%;height:auto;background:linear-gradient(135deg,var(--navy),var(--teal));display:grid;place-items:center;color:#fff;font-size:3.1rem;font-weight:900;letter-spacing:-.08em;position:relative;overflow:hidden;flex:0 0 auto}
+    .testimonial-photo:after{content:"";position:absolute;right:-64px;bottom:-78px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,.24)}
+    .testimonial-body{padding:18px 20px;display:flex;flex-direction:column;min-height:0;flex:1}
+    .quote-label{display:inline-flex;width:fit-content;padding:7px 10px;border-radius:999px;background:rgba(23,179,155,.11);color:#0F9F91;font-size:.66rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;margin-bottom:12px}
+    .testimonial-body h3{font-size:1.16rem;margin-bottom:5px}
+    .testimonial-body strong{display:block;color:#0F9F91;font-size:.78rem;line-height:1.25;margin-bottom:11px}
+    .testimonial-body p{margin:0;color:#4C5E73;font-size:.82rem;line-height:1.38;overflow:hidden}
+
+
+    .testimonial-photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+
+    .testimonial-photo:has(img)::after,
+    .photo:has(img)::after{display:none}
+
+    @media(max-width:1180px){
+      .hero-grid,.origin-wrap,.contact-card{grid-template-columns:1fr}
+      .mock-app{grid-template-columns:160px 1fr 200px}
+      .muni-summary{grid-template-columns:1fr}
+      .mock-chat{display:none}
+    }
+    @media(max-width:1080px){
+      .links,.btns{display:none}.menu{display:block}
+      .nav.open .links{display:grid;position:absolute;left:24px;right:24px;top:82px;background:#fff;border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+      .cards,.values-strip,.team-grid,
+
+      .score-panel .top{display:block}
+      .score-panel p{text-align:left;margin-top:10px}
+      .shot-tabs{margin-bottom:10px}
+      .mini-cards{grid-template-columns:1fr 1fr}
+    }
+
+    @media(min-width:1181px){
+      .screenshot-shell{--mock-scale:.75}
+    }
+
+
+    .testimonial-tabs{display:inline-flex;gap:8px;background:#fff;border:1px solid rgba(13,34,51,.10);border-radius:999px;padding:6px;margin-bottom:22px;box-shadow:0 10px 28px rgba(13,34,51,.08)}
+    .testimonial-tab{border:0;background:transparent;color:#5B6E83;font-weight:850;font-size:.90rem;padding:11px 18px;border-radius:999px;cursor:pointer}
+    .testimonial-tab.active{background:var(--navy);color:#fff}
+    .testimonial-panel{display:none}
+    .testimonial-panel.active{display:block}
+    .testimonial-card{opacity:1}
+    .testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,360px));gap:20px;align-items:start}
+    .testimonial-grid.single{grid-template-columns:minmax(0,360px)}
+    .testimonial-card{background:#fff;border:1px solid rgba(13,34,51,.09);border-radius:30px;overflow:hidden;box-shadow:0 14px 42px rgba(13,34,51,.06);display:flex;flex-direction:column;min-height:0}
+    .testimonial-photo{aspect-ratio:1/1;width:100%;height:auto;background:linear-gradient(135deg,var(--navy),var(--teal));display:grid;place-items:center;color:#fff;font-size:3.1rem;font-weight:900;letter-spacing:-.08em;position:relative;overflow:hidden;flex:0 0 auto}
+    .testimonial-photo:after{content:"";position:absolute;right:-64px;bottom:-78px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,.24)}
+    .testimonial-body{padding:18px 20px;display:flex;flex-direction:column;min-height:0;flex:1}
+    .quote-label{display:inline-flex;width:fit-content;padding:7px 10px;border-radius:999px;background:rgba(23,179,155,.11);color:#0F9F91;font-size:.66rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;margin-bottom:12px}
+    .testimonial-body h3{font-size:1.16rem;margin-bottom:5px}
+    .testimonial-body strong{display:block;color:#0F9F91;font-size:.78rem;line-height:1.25;margin-bottom:11px}
+    .testimonial-body p{margin:0;color:#4C5E73;font-size:.82rem;line-height:1.38;overflow:hidden}
+
+
+    .testimonial-photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+
+    .testimonial-photo:has(img)::after,
+    .photo:has(img)::after{display:none}
+
+    @media(max-width:1180px){
+      .screenshot-shell{--mock-scale:.72}
+      .screenshot-wrap{max-width:740px;margin:0 auto}
+    }
+    @media(max-width:820px){
+      .screenshot-shell{--mock-scale:.61}
+      .floating-note{display:none}
+    }
+    @media(max-width:640px){
+      .screenshot-shell{--mock-scale:.50}
+      .shot-tabs{transform:scale(.92);transform-origin:left center}
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" id="nav">
+      <a class="brand" href="#topo" aria-label="Octopus">
+        <span class="logo-mark" aria-hidden="true"><img src="./logo octopus png.png" alt="Logo Octopus"></span>
+        <span><strong>Octopus</strong><span class="subbrand">inteligência aplicada à gestão</span></span>
+      </a>
+
+      <nav class="links" aria-label="Menu principal">
+        <a href="#solucoes">Soluções</a>
+        <a href="#origem">Origem</a>
+        <a href="#validacao">Validação</a>
+        <a href="#valores">Missão e valores</a>
+        <a href="#equipe">Fundadores</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="btns">
+        <a class="btn btn-ghost" href="#origem">Como surgiu</a>
+        <a class="btn btn-primary" href="#solucoes">Ver produtos</a>
+      </div>
+
+      <button class="menu" id="menuToggle" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">tecnologia brasileira para gestão</span>
+          <h1>Inteligência para quem precisa decidir.</h1>
+          <p class="lead">
+            A Octopus cria produtos que transformam dados espalhados em leitura executiva, alertas e prioridades. A tecnologia trabalha por trás; na frente, o gestor enxerga o que importa.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#solucoes">Conhecer soluções</a>
+            <a class="btn btn-ghost" href="#contato">Falar com a equipe</a>
+          </div>
+          <div class="metrics">
+            <div class="metric"><strong>Farol Gestão Municipal</strong><span>inteligência fiscal para prefeituras</span></div>
+            <div class="metric"><strong>Farol Negócio</strong><span>leitura operacional para PMEs</span></div>
+            <div class="metric"><strong style="color:#0D2233">Octopus</strong><span>plataforma que organiza as duas frentes</span></div>
+          </div>
+        </div>
+
+        <div class="screenshot-wrap">
+          <div class="shot-tabs" aria-label="Alternar demonstração">
+            <button class="shot-tab active" data-shot="privado">Empresa privada</button>
+            <button class="shot-tab" data-shot="municipio">Farol Gestão Municipal</button>
+          </div>
+          <div class="screenshot-shell">
+            <div class="shot-panel active" id="privado">
+              <div class="mock-app" aria-label="Screenshot demonstrativa do cockpit Farol Negócio">
+                <aside class="mock-side">
+                  <div class="mock-logo"><span class="mini-lighthouse"></span>Farol Negócio</div>
+                  <div class="mock-nav">
+                    <span>Painel Geral</span>
+                    <span>Caixa e Fluxo</span>
+                    <span>Vendas e Receitas</span>
+                    <span>Custos e Despesas</span>
+                    <span>Contas a Pagar</span>
+                    <span>Relatórios</span>
+                  </div>
+                </aside>
+
+                <section class="mock-main">
+                  <div class="mock-head">
+                    <div>
+                      <small>EMPRESA SELECIONADA</small>
+                      <strong>Padaria Santa Rita</strong>
+                    </div>
+                    <span class="mock-chip">Situação saudável</span>
+                  </div>
+
+                  <div class="score-panel">
+                    <div class="top">
+                      <div>
+                        <small style="color:#17B39B;font-weight:900;letter-spacing:.08em">SAÚDE DA EMPRESA</small>
+                        <div class="num">85/100</div>
+                      </div>
+                      <p>Boa condição financeira no curto prazo, com caixa suficiente e baixa pressão de vencimentos.</p>
+                    </div>
+                    <div class="health-bar" style="--marker:85"></div>
+                  </div>
+
+                  <div class="mini-cards">
+                    <div class="mock-stat"><small>Saldo em caixa</small><strong>R$ 45.870</strong></div>
+                    <div class="mock-stat"><small>Entradas previstas</small><strong>R$ 22.500</strong></div>
+                    <div class="mock-stat"><small>Margem estimada</small><strong>16,0%</strong></div>
+                  </div>
+
+                  <div class="mock-chart">
+                    <strong style="color:#0D2233;position:relative;z-index:1;font-size:.96rem">Fluxo projetado dos próximos 14 dias</strong>
+                    <svg viewBox="0 0 420 100" preserveAspectRatio="none">
+                      <path d="M0 68 L36 36 L72 70 L108 52 L144 16 L180 74 L216 74 L252 92 L288 54 L324 54 L360 72 L396 40 L420 40" fill="none" stroke="#17B39B" stroke-width="5" stroke-linecap="round"/>
+                      <path d="M0 68 L36 36 L72 70 L108 52 L144 16 L180 74 L216 74 L252 92 L288 54 L324 54 L360 72 L396 40 L420 40 L420 100 L0 100Z" fill="rgba(23,179,155,.13)"/>
+                    </svg>
+                  </div>
+                </section>
+
+                <aside class="mock-chat">
+                  <h4>Assistente interna Clara</h4>
+                  <div class="bubble">Sua empresa está com pontuação 85/100 e caixa para aproximadamente 41 dias de operação.</div>
+                  <div class="bubble">As contas a receber desta semana cobrem 79,5% das saídas previstas.</div>
+                  <div class="bubble">Prioridade: cobrar recebimentos em atraso e postergar compras não essenciais.</div>
+                </aside>
+              </div>
+              <div class="floating-note"><strong>Farol Negócio</strong> cockpit operacional para transformar rotina em decisão.</div>
+            </div>
+
+            <div class="shot-panel" id="municipio">
+              <div class="municipio-shell" aria-label="Screenshot demonstrativa do cockpit Farol Gestão Municipal">
+                <aside class="muni-side">
+                  <div class="muni-brandbox">
+                    <span class="miniicon">
+                      <svg viewBox="0 0 32 32" width="21" height="21" fill="none" aria-hidden="true">
+                        <path d="M16 4L10 10H22L16 4Z" fill="#0D2233"/>
+                        <path d="M11 10H21V22H11V10Z" fill="#0D2233"/>
+                        <path d="M13 23C16 26 20 26 23 23" stroke="#17B39B" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M9 24C6 25 5 22 7 20" stroke="#0D2233" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M23 24C26 25 27 22 25 20" stroke="#0D2233" stroke-width="3" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <span>Farol<br>gestão municipal</span>
+                  </div>
+
+                  <div class="muni-menu">
+                    <span><i></i>Painel geral</span>
+                    <span><i></i>Planejamento e execução</span>
+                    <span><i></i>Receitas</span>
+                    <span><i></i>Despesas e contratos</span>
+                    <span><i></i>Entregas e obras</span>
+                    <span><i></i>Alertas e prioridades</span>
+                  </div>
+
+                  <div class="muni-plan">
+                    PLANO ATUAL
+                    <b>Gestão</b>
+                    dados simulados para protótipo
+                  </div>
+                </aside>
+
+                <section class="muni-core">
+                  <div class="muni-head">
+                    <div>
+                      <small>MUNICÍPIO SELECIONADO</small>
+                      <strong>Prefeitura de Salvador</strong>
+                      <em>Visão gerencial do município em maio de 2026</em>
+                    </div>
+                    <div class="muni-head-actions">
+                      <span>Notas metodológicas</span>
+                      <span>Atualizar dados</span>
+                      <span>Gerar relatório</span>
+                    </div>
+                  </div>
+<div class="muni-score">
+                    <div class="muni-score-top">
+                      <div>
+                        <div class="muni-score-label">SAÚDE DA GESTÃO MUNICIPAL</div>
+                        <div class="muni-score-num">76 <span>/100</span></div>
+                      </div>
+                    </div>
+                    <div class="muni-bar"></div>
+                    <div class="muni-scale"><span>Crítica</span><span>Atenção</span><span>Estável</span><span>Saudável</span></div>
+                  </div>
+
+                  <div class="muni-kpis">
+                    <div class="muni-kpi"><small>Recursos no ano</small><strong>R$ 84,2 mi</strong><span>até agora no ano</span></div>
+                    <div class="muni-kpi"><small>Gastos realizados</small><strong>R$ 67,8 mi</strong><span>gastos até agora</span></div>
+                    <div class="muni-kpi"><small>Caixa disponível</small><strong>R$ 18,4 mi</strong><span>resposta imediata</span></div>
+                  </div>
+
+                  <div class="muni-news">
+                    <small>NOTÍCIAS</small>
+                    <strong>Notícias relevantes para Salvador</strong>
+                    <div class="muni-news-tabs">
+                      <span style="color:#0F9F91">Geral</span><span>Minhas notícias</span><span>Recomendadas</span><span>24h</span><span>7d</span>
+                    </div>
+                  </div>
+                </section>
+
+                <aside class="muni-assistant">
+                  <div class="muni-assistant-title">
+                    <i>C</i>
+                    <div><b>Clara</b><span>leitura prática dos dados municipais</span></div>
+                  </div>
+                  <div class="muni-bubble">Resumo: gestão estável, com atenção a contratos e execução.</div>
+                  <div class="muni-bubble">Caixa disponível cobre as obrigações imediatas.</div>
+                  <div class="muni-bubble">Prioridade: revisar contratos e cronograma de entregas.</div>
+                </aside>
+              </div>
+              <div class="floating-note"><strong>Farol Gestão Municipal</strong> visão gerencial para decisão.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="solucoes" class="dark">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="pill">dois ramos</span>
+            <h2 style="margin-top:18px">Duas frentes, uma mesma lógica de produto.</h2>
+          </div>
+          <p>
+            A Octopus atua em duas verticais iniciais: gestão municipal e pequenas empresas. Em ambas, o problema é semelhante: informação existe, mas chega tarde, fragmentada ou pouco traduzida para decisão.
+          </p>
+        </div>
+
+        <div class="branch-grid">
+          <article class="card branch">
+            <div>
+              <span class="branch-label">setor público</span>
+              <h3>Farol Gestão Municipal</h3>
+              <p><strong>Inteligência fiscal para gestão municipal.</strong></p>
+              <p>Produto para prefeitos, assessores, controladores e equipes técnicas acompanharem caixa, pessoal, dívida, execução, FPM, alertas e prioridades em linguagem executiva.</p>
+              <ul class="features">
+                <li>panorama fiscal da prefeitura em uma tela</li>
+                <li>leitura simples para gabinete e técnica para assessoria</li>
+                <li>índice de performance fiscal com metodologia rastreável</li>
+                <li>relatórios automáticos e evidências do cálculo</li>
+              </ul>
+            </div>
+            <div class="mini-window">
+              <div class="win-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+              <div class="win-body">
+                <div class="win-row">IPFM <span>78/100</span></div>
+                <div class="win-row">CAPAG <span>B</span></div>
+                <div class="win-row">Alertas <span>pessoal, RAP, caixa</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card branch">
+            <div>
+              <span class="branch-label">pequenas empresas</span>
+              <h3>Farol Negócio</h3>
+              <p><strong>Leitura operacional para PMEs e operações locais.</strong></p>
+              <p>Produto para transformar caixa, produção, estoque, custos e pendências em uma visão gerencial direta, sem depender de planilhas dispersas ou leitura manual.</p>
+              <ul class="features">
+                <li>saúde da operação em linguagem simples</li>
+                <li>alertas de caixa, custos, estoque e produção</li>
+                <li>assistente interna para interpretar os dados</li>
+                <li>relatórios executivos para rotinas de gestão</li>
+              </ul>
+            </div>
+            <div class="mini-window">
+              <div class="win-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+              <div class="win-body">
+                <div class="win-row">Operação <span>estável</span></div>
+                <div class="win-row">Custos <span>controlados</span></div>
+                <div class="win-row">Prioridade <span>conferir caixa</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="origem">
+      <div class="narrow">
+        <div class="section-head">
+          <div>
+            <span class="pill">origem da ideia</span>
+            <h2 style="margin-top:18px">A mesma dor apareceu em dois mundos.</h2>
+          </div>
+          <p>O produto nasce da leitura de jovens economistas formados na Universidade Federal da Bahia, a partir da constatação de que gestão pública e pequenos negócios sofrem com problemas parecidos: excesso de dados, pouca síntese, atraso de informação e decisão por intuição.</p>
+        </div>
+
+        <div class="origin-wrap">
+          <aside class="tabs" aria-label="Abas de origem">
+            <button class="tab-btn active" data-tab="municipal">Gestão municipal</button>
+            <button class="tab-btn" data-tab="empresas">Pequenas empresas</button>
+          </aside>
+
+          <div>
+            <article class="story-panel active" id="municipal">
+              <h3>Prefeituras têm dados, mas ainda decidem com ruído.</h3>
+              <p>
+                A ideia do Farol Gestão Municipal surgiu da constatação de que o prefeito e sua equipe precisam responder perguntas simples com dados difíceis: o caixa aguenta? a folha está pressionando? a dívida está crescendo? há risco de estourar limite? dá para investir?
+              </p>
+              <p>
+                O problema não é ausência de informação. Os dados estão em portais, relatórios contábeis, demonstrativos fiscais e sistemas internos. O gargalo é a leitura estratégica: reunir tudo, interpretar rapidamente e transformar em prioridade.
+              </p>
+              <p>
+                O Farol Gestão Municipal organiza essa camada de leitura, cruzando bases fiscais e contábeis para entregar um panorama da prefeitura, alertas e recomendações sem exigir que o gestor abra múltiplos sistemas para descobrir o óbvio tarde demais.
+              </p>
+              <div class="story-points">
+                <div class="story-point"><strong>Dados dispersos</strong><span>portal da transparência, relatórios contábeis e sistemas internos.</span></div>
+                <div class="story-point"><strong>Decisão pressionada</strong><span>o gestor decide sob tempo curto, cobrança política e risco legal.</span></div>
+                <div class="story-point"><strong>Leitura executiva</strong><span>menos planilha, mais diagnóstico, evidência e prioridade.</span></div>
+              </div>
+            </article>
+
+            <article class="story-panel" id="empresas">
+              <h3>Pequenas empresas descobrem tarde onde estão perdendo dinheiro.</h3>
+              <p>
+                O Farol Negócio nasceu da mesma lógica aplicada ao ambiente empresarial. Em muitas PMEs, o controle de caixa, estoque, folha, custos e rotinas operacionais ainda depende de planilhas, conferências manuais e informações que chegam depois do problema.
+              </p>
+              <p>
+                A mortalidade empresarial é elevada em horizontes longos e, com frequência, o gestor só percebe deterioração de margem, estoque parado ou caixa insuficiente quando a margem de reação já diminuiu. O produto busca antecipar esse sinal.
+              </p>
+              <p>
+                A proposta é criar um cockpit simples para o dono ou gerente acompanhar a saúde do negócio em tempo quase real: o que aconteceu, por que importa e o que fazer primeiro.
+              </p>
+              <div class="story-points">
+                <div class="story-point"><strong>Rotina manual</strong><span>caixa, custos, estoque e produção em controles separados.</span></div>
+                <div class="story-point"><strong>Informação atrasada</strong><span>a decisão chega depois da queda de margem ou do aperto de caixa.</span></div>
+                <div class="story-point"><strong>Gestão prática</strong><span>diagnóstico, alertas e prioridades sem linguagem excessivamente técnica.</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section id="validacao">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="pill">validação externa</span>
+            <h2 style="margin-top:18px">O produto está sendo discutido com quem conhece a operação real.</h2>
+          </div>
+          <p>
+            A Octopus vem colhendo impressões de perfis técnicos, gestores públicos, empreendedores e especialistas em inovação. Os depoimentos abaixo sintetizam leituras externas sobre a utilidade prática dos produtos em diferentes contextos de gestão.
+          </p>
+        </div>
+
+        <div class="testimonial-tabs" aria-label="Abas de depoimentos">
+          <button class="testimonial-tab active" data-feedback="feedback-privado">Empresa privada</button>
+          <button class="testimonial-tab" data-feedback="feedback-publica">Gestão pública</button>
+        </div>
+
+        <div class="testimonial-panel active" id="feedback-privado">
+          <div class="testimonial-grid single">
+</div>
+        </div>
+</div>
+    </section>
+
+    <section id="valores" class="dark">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="pill">holding</span>
+            <h2 style="margin-top:18px">O que a Octopus representa.</h2>
+          </div>
+          <p>Missão, visão e valores unificados para os dois ramos. A diferença está no cliente; a essência do produto é a mesma.</p>
+        </div>
+
+        <div class="cards" style="margin-bottom:22px">
+          <article class="card">
+            <div class="card-icon">M</div>
+            <h3>Missão</h3>
+            <p>Transformar dados dispersos em inteligência prática para apoiar decisões mais rápidas, simples e sustentáveis.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">V</div>
+            <h3>Visão</h3>
+            <p>Ser uma referência brasileira em produtos de leitura executiva para gestão pública e empresarial.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">P</div>
+            <h3>Propósito</h3>
+            <p>Reduzir a distância entre informação técnica e decisão real, levando clareza para quem administra recursos, equipes e operações.</p>
+          </article>
+        </div>
+
+        <div class="values-strip">
+          <div class="value-card"><strong>Clareza</strong><span>menos ruído, menos jargão e mais leitura útil.</span></div>
+          <div class="value-card"><strong>Evidência</strong><span>fonte, regra de cálculo e rastreabilidade sempre visíveis.</span></div>
+          <div class="value-card"><strong>Simplicidade operacional</strong><span>produto feito para a realidade de equipes pequenas.</span></div>
+          <div class="value-card"><strong>Ética e responsabilidade</strong><span>dados tratados com critério, privacidade e finalidade clara.</span></div>
+          <div class="value-card"><strong>Raiz local</strong><span>tecnologia com leitura da Bahia, do Nordeste e do Brasil real.</span></div>
+          <div class="value-card"><strong>Inovação útil</strong><span>IA aparece quando resolve problema, não como enfeite.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipe">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="pill">quem somos</span>
+            <h2 style="margin-top:18px">Fundadores</h2>
+          </div>
+          <p>Equipe formada por economistas com atuação complementar em dados públicos, investimentos, posicionamento e negócios.</p>
+        </div>
+
+        <div class="team-grid">
+          <article class="member">
+            <div class="photo"><img src="./eduardo.jfif" alt="Eduardo Augusto" onerror="this.remove(); this.parentElement.textContent='EA';"></div>
+            <div class="member-body">
+              <h3>Eduardo Augusto</h3>
+              <span class="role">produto, dados públicos e metodologia</span>
+              <p>Economista, servidor da SEPLAN na área de avaliação de políticas públicas, com experiência em finanças públicas, planejamento, dados governamentais, automação com linguagem de programação e inteligência artificial.</p>
+            </div>
+          </article>
+
+          <article class="member">
+            <div class="photo"><img src="./pedro.jfif" alt="Pedro Henrique" onerror="this.remove(); this.parentElement.textContent='PH';"></div>
+            <div class="member-body">
+              <h3>Pedro Henrique</h3>
+              <span class="role">M&amp;A, tesouraria e mercado financeiro</span>
+              <p>Economista e Analista de Investimentos em Private Equity na Copel, com atuação em investimentos, modelagem, análise de viabilidade, articulação estratégica e desenho de entrada no mercado. Atualmente em Curitiba/PR.</p>
+            </div>
+          </article>
+
+          <article class="member">
+            <div class="photo"><img src="./italo.png" alt="Ítalo Owadokun" onerror="this.remove(); this.parentElement.textContent='IO';"></div>
+            <div class="member-body">
+              <h3>Ítalo Owadokun</h3>
+              <span class="role">vendas, narrativa e posicionamento</span>
+              <p>Economista e empreendedor com experiência em copywriting, comunicação e branding, responsável por traduzir a proposta técnica em mensagem comercial compreensível.</p>
+            </div>
+          </article>
+
+          <article class="member">
+            <div class="photo"><img src="./jean.jfif" alt="Jean Costa" onerror="this.remove(); this.parentElement.textContent='JC';"></div>
+            <div class="member-body">
+              <h3>Jean Costa</h3>
+              <span class="role">negócios e fechamento</span>
+              <p>Economista e gerente de negócios empresas no Itaú, responsável por desenvolvimento comercial, relacionamento com clientes, proposta de valor, negociação e estruturação de oportunidades de implantação.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="contact">
+      <div class="container contact-card">
+        <div>
+          <span class="pill">contato</span>
+          <h2 style="margin-top:18px">Vamos conversar sobre aplicação real.</h2>
+          <p>
+            Buscamos conversas com gestores, técnicos, empreendedores e instituições que queiram testar soluções de inteligência aplicada à gestão. O objetivo é entender o problema real, validar o uso e ajustar o produto antes de escalar.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:contato.eduardosb@gmail.com?subject=Contato%20Octopus">Enviar email</a>
+            <a class="btn btn-ghost" href="#solucoes">Rever soluções</a>
+          </div>
+        </div>
+
+        <aside class="contact-box">
+          <div class="contact-row"><span>Holding</span><strong>Octopus</strong></div>
+          <div class="contact-row"><span>Setor público</span><strong>Farol Gestão Municipal</strong></div>
+          <div class="contact-row"><span>Empresas</span><strong>Farol Negócio</strong></div>
+          <div class="contact-row"><span>Email</span><strong>contato.eduardosb@gmail.com</strong></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Octopus. Tecnologia brasileira para gestão.</span>
+      <span>Dados • Síntese • Decisão</span>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById("nav");
+    const toggle = document.getElementById("menuToggle");
+    const year = document.getElementById("year");
+    year.textContent = new Date().getFullYear();
+
+    toggle.addEventListener("click", () => {
+      nav.classList.toggle("open");
+      toggle.textContent = nav.classList.contains("open") ? "×" : "☰";
+    });
+
+    document.querySelectorAll(".links a").forEach(a => {
+      a.addEventListener("click", () => {
+        nav.classList.remove("open");
+        toggle.textContent = "☰";
+      });
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".story-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".shot-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".shot-tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".shot-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.shot).classList.add("active");
+      });
+    });
+
+
+    function fitHeroMock() {
+      const shell = document.querySelector(".screenshot-shell");
+      if (!shell) return;
+
+      const availableW = shell.clientWidth - 24;
+      const scale = Math.max(0.46, Math.min(availableW / 940, 0.78));
+
+      shell.style.setProperty("--mock-scale", scale.toFixed(3));
+      shell.style.height = `${Math.round(520 * scale + 24)}px`;
+    }
+    window.addEventListener("load", fitHeroMock);
+    window.addEventListener("resize", fitHeroMock);
+
+
+    document.querySelectorAll(".testimonial-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.feedback;
+
+        document.querySelectorAll(".testimonial-tab").forEach(tab => {
+          tab.classList.toggle("active", tab === btn);
+        });
+
+        document.querySelectorAll(".testimonial-panel").forEach(panel => {
+          panel.classList.toggle("active", panel.id === targetId);
+        });
+
+        const activePanel = document.getElementById(targetId);
+        if (activePanel) {
+          activePanel.querySelectorAll(".testimonial-card").forEach(card => {
+            card.style.opacity = "1";
+            card.style.transform = "none";
+            card.style.visibility = "visible";
+          });
+        }
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.animate([
+            { opacity: 0, transform: "translateY(18px)" },
+            { opacity: 1, transform: "translateY(0)" }
+          ], { duration: 560, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .10 });
+
+    document.querySelectorAll(".card,.story-panel,.member,.contact-card,.screenshot-shell,.metric,.value-card").forEach(el => {
+      el.style.opacity = "0";
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
